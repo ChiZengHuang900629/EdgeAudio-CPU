@@ -32,6 +32,10 @@ After retraining into `results/`, run `.\.venv\Scripts\python.exe build_demo.py`
 
 GitHub Pages uses `main` and `/docs` as the publishing source. The demo is static and needs no inference server.
 
+## 隱私與執行環境
+
+Demo 是 GitHub Pages 靜態頁面。選擇的 WAV 以瀏覽器記憶體中的資料處理；推論無須上傳音訊，也無須登入。發布的 HTML 用 Content Security Policy 封鎖對外連線，只允許內容雜湊符合的程式與樣式，以及本機音訊來源。頁面沒有追蹤器、付費 API 或後端。開啟頁面時仍會向 GitHub Pages 請求網頁。
+
 ## Reproduce the experiment
 
 ```powershell

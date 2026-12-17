@@ -1,5 +1,6 @@
 """Build the offline demo and GitHub Pages entry point from the checked-in models."""
 from base64 import b64encode
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -49,10 +50,16 @@ def main():
     )
     src = ROOT / "web"
     html = (src / "index.html").read_text(encoding="utf-8")
-    html = html.replace("<!-- STYLE -->", (src / "style.css").read_text(encoding="utf-8"))
+    style = (src / "style.css").read_text(encoding="utf-8")
+    script = "\n".join((src / file).read_text(encoding="utf-8") for file in ("inference.js", "app.js"))
+    style_hash, script_hash = (b64encode(sha256(f"\n{source}\n".encode()).digest()).decode("ascii")
+                               for source in (style, script))
+    policy = ("default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; "
+              f"media-src blob: data:; style-src 'sha256-{style_hash}'; script-src 'sha256-{script_hash}'")
+    html = html.replace("<!-- CSP -->", policy)
+    html = html.replace("<!-- STYLE -->", style)
     html = html.replace("<!-- RESULTS -->", table)
     html = html.replace("<!-- DATA -->", json.dumps(data, separators=(",", ":")).replace("<", "\\u003c"))
-    script = "\n".join((src / file).read_text(encoding="utf-8") for file in ("inference.js", "app.js"))
     html = html.replace("/* SCRIPT */", script)
     output = ROOT / "docs"
     output.mkdir(exist_ok=True)
