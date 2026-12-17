@@ -1,0 +1,232 @@
+{
+  "dataset": "FSDD v1.0.9",
+  "split": "leave-one-speaker-out",
+  "training_noise_snrs_db": [
+    10,
+    20,
+    5
+  ],
+  "clip_count": 2500,
+  "speakers": [
+    "george",
+    "jackson",
+    "nicolas",
+    "theo",
+    "yweweler"
+  ],
+  "demo_heldout_speaker": "yweweler",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "warm_benchmark_ms": {
+    "fp32": {
+      "head": {
+        "p50_ms": 0.009264,
+        "p95_ms": 0.014975549999999995,
+        "count": 1500
+      },
+      "wav": {
+        "p50_ms": 0.255529,
+        "p95_ms": 0.47116369999999985,
+        "count": 1500
+      }
+    },
+    "int8": {
+      "head": {
+        "p50_ms": 0.0395035,
+        "p95_ms": 0.10963954999999997,
+        "count": 1500
+      },
+      "wav": {
+        "p50_ms": 0.291062,
+        "p95_ms": 0.50430895,
+        "count": 1500
+      }
+    }
+  },
+  "model_bytes": {
+    "fp32": 62644,
+    "int8": 19060
+  },
+  "aggregate": [
+    {
+      "condition": "clean",
+      "model": "clean_only_fp32",
+      "accuracy": 0.758,
+      "macro_f1": 0.7647151519337922
+    },
+    {
+      "condition": "clean",
+      "model": "fp32",
+      "accuracy": 0.7624,
+      "macro_f1": 0.7663621273602337
+    },
+    {
+      "condition": "clean",
+      "model": "int8",
+      "accuracy": 0.7624,
+      "macro_f1": 0.7662802405062886
+    },
+    {
+      "condition": "awgn_15db",
+      "model": "clean_only_fp32",
+      "accuracy": 0.6128,
+      "macro_f1": 0.6292205303755176
+    },
+    {
+      "condition": "awgn_15db",
+      "model": "fp32",
+      "accuracy": 0.7252,
+      "macro_f1": 0.7304571610050962
+    },
+    {
+      "condition": "awgn_15db",
+      "model": "int8",
+      "accuracy": 0.7256,
+      "macro_f1": 0.7309495038960196
+    },
+    {
+      "condition": "awgn_5db",
+      "model": "clean_only_fp32",
+      "accuracy": 0.342,
+      "macro_f1": 0.30104174439792797
+    },
+    {
+      "condition": "awgn_5db",
+      "model": "fp32",
+      "accuracy": 0.648,
+      "macro_f1": 0.6563166068367494
+    },
+    {
+      "condition": "awgn_5db",
+      "model": "int8",
+      "accuracy": 0.648,
+      "macro_f1": 0.6561887092873514
+    }
+  ],
+  "clean_int8_confusion_matrix": [
+    [
+      206,
+      0,
+      7,
+      3,
+      0,
+      0,
+      34,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      226,
+      0,
+      5,
+      8,
+      9,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      11,
+      11,
+      183,
+      12,
+      2,
+      0,
+      30,
+      0,
+      1,
+      0
+    ],
+    [
+      13,
+      2,
+      13,
+      179,
+      0,
+      0,
+      31,
+      9,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      1,
+      0,
+      241,
+      1,
+      2,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      15,
+      0,
+      4,
+      0,
+      216,
+      1,
+      7,
+      0,
+      7
+    ],
+    [
+      1,
+      0,
+      1,
+      38,
+      5,
+      1,
+      105,
+      41,
+      58,
+      0
+    ],
+    [
+      1,
+      0,
+      3,
+      2,
+      4,
+      4,
+      33,
+      202,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      3,
+      2,
+      9,
+      64,
+      8,
+      156,
+      6
+    ],
+    [
+      1,
+      14,
+      0,
+      13,
+      0,
+      21,
+      6,
+      2,
+      1,
+      192
+    ]
+  ],
+  "experiment_seconds": 20.05547033400012
+}
