@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="<!-- CSP -->">
+<meta name="description" content="在瀏覽器的 CPU 上離線辨識 WAV 裡的英語數字，並比較 FP32 和 INT8 的模型大小與表現。">
+<title>EdgeAudio CPU｜語音辨識 Demo</title>
+<style>
+<!-- STYLE -->
+</style>
+</head>
+<body>
+<header class="container top">
+  <a class="brand" href="#">EdgeAudio <span>CPU</span></a>
+  <nav aria-label="頁面導覽"><a href="#demo">試用</a><a href="#results">實測成果</a><a href="#contributions">技術貢獻</a></nav>
+</header>
+<main class="container">
+  <section class="intro">
+    <h1>辨識一段錄音裡的英語數字</h1>
+    <p>給一段 WAV 錄音，例如有人念 <em>seven</em>，系統會回傳 <strong>7</strong>。辨識在瀏覽器的 CPU 執行，音訊留在你的裝置。</p>
+  </section>
+  <div class="demo-grid" id="demo">
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading">輸入音訊</h2>
+      <label for="sample">選擇範例錄音</label>
+      <select id="sample"></select>
+      <label for="wav">或選擇自己的 WAV 檔案</label>
+      <input id="wav" type="file" accept=".wav,audio/wav,audio/wave,audio/x-wav" aria-describedby="wav-help">
+      <p id="wav-help" class="hint">只念一個英語數字 zero 到 nine。單聲道或雙聲道，8–96 kHz，最長 3 秒。</p>
+      <audio id="audio" controls preload="none" aria-label="播放輸入音訊"></audio>
+      <label for="model">推論模型</label>
+      <select id="model"><option value="fp32">FP32（預設）</option><option value="int8">INT8（較小的模型檔）</option></select>
+      <button id="run" type="button">開始辨識</button>
+    </section>
+    <section class="card result" aria-labelledby="output-heading">
+      <h2 id="output-heading">辨識結果</h2>
+      <div aria-live="polite" aria-atomic="true">
+        <output id="digit" class="digit" aria-label="預測數字">—</output>
+        <p id="status">選擇音訊後按「開始辨識」。</p>
+        <p id="expected" class="hint"></p>
+        <dl id="details" hidden>
+          <div><dt>模型</dt><dd id="used-model"></dd></div>
+          <div><dt>音檔長度</dt><dd id="length"></dd></div>
+          <div><dt>本次瀏覽器處理時間</dt><dd id="elapsed"></dd></div>
+        </dl>
+      </div>
+      <p class="hint">模型以單一英語數字為目標。多人對話、其他詞彙或背景噪音可能造成誤判。</p>
+    </section>
+  </div>
+  <section class="section" id="results">
+    <h2>實測成果</h2>
+    <p>使用 Free Spoken Digit Dataset v1.0.9 的 2,500 段真人錄音。五位講者輪流整位留作測試，模型每輪只用其餘四位講者的資料訓練。</p>
+    <div class="table-scroll"><table>
+      <caption>準確率與模型大小</caption>
+      <thead><tr><th scope="col">測試項目</th><th scope="col">基準</th><th scope="col">專案結果</th></tr></thead>
+      <tbody><!-- RESULTS --></tbody>
+    </table></div>
+    <p class="hint">上表的 p95 來自 Linux CPU 的 Python 測試，含 WAV 解碼、特徵計算與預測，與上方瀏覽器每次量到的時間分開計算。</p>
+  </section>
+  <section class="section" id="contributions">
+    <h2>技術貢獻</h2>
+    <ul>
+      <li><strong>從隨機權重訓練。</strong> 用 MFCC 和小型 MLP 辨識單一英語數字，並以未見講者驗證。</li>
+      <li><strong>測量噪音增強的效果。</strong> 用獨立的合成白噪音比較增強前後的準確率。</li>
+      <li><strong>量化與部署比較。</strong> 實作 INT8 量化與 INT32 累加，分開報告模型檔大小、準確率與 CPU 延遲。</li>
+      <li><strong>把模型搬到瀏覽器。</strong> 用同一組訓練權重和 JavaScript 音訊前處理完成離線辨識，並檢查 Python 與瀏覽器推論的一致性。</li>
+    </ul>
+  </section>
+</main>
+<footer class="container footer">
+  <a href="https://github.com/ChiZengHuang900629/EdgeAudio-CPU">GitHub 專案</a>
+  <p>範例錄音出自 <a href="https://github.com/Jakobovski/free-spoken-digit-dataset">Free Spoken Digit Dataset</a>，講者 yweweler，授權 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</p>
+</footer>
+<script id="demo-data" type="application/json"><!-- DATA --></script>
+<script>
+/* SCRIPT */
+</script>
+</body>
+</html>
